@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import ExperienceNav from '../experience/ExperienceNav';
-import SiteFooter from '../home/SiteFooter';
+import HomeFooter from '../home/HomeFooter';
 import InkLine from '../components/InkLine';
 import useLenis from '../lib/useLenis';
 import { EASE } from '../experience/motion';
@@ -182,7 +182,7 @@ function Hand() {
 
 function Hero() {
   return (
-    <section className="relative bg-[#111111] text-white overflow-hidden">
+    <section className="relative bg-[#000000] text-white overflow-hidden">
       <div className={`relative ${PAD} pt-[16vh] md:pt-[18vh]`}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -200,7 +200,7 @@ function Hero() {
             className="text-right text-white/70 font-light text-sm md:text-base leading-[1.6] max-w-[17em]"
           >
             Roles across the group&apos;s brands, in property, finance and
-            recruitment. Run your own business, with the group behind you.
+            marketing. Run your own business, with the group behind you.
           </motion.p>
         </div>
       </div>
@@ -355,10 +355,10 @@ function Roles() {
 export default function Vacancies() {
   useLenis();
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#111111]">
+    <div className="min-h-screen overflow-x-clip bg-[#000000]">
       <ExperienceNav dark />
       <Hero />
-      <SiteFooter dark />
+      <HomeFooter />
     </div>
   );
 }

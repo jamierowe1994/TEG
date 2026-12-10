@@ -105,20 +105,20 @@ export const EXPERIENCE_BRANDS = [
       'Market knowledge and negotiation skill that goes beyond residential — for offices, retail, industrial and investment.',
   },
   {
-    id: 'the-recruitment-experts',
-    name: 'The Recruitment Experts',
-    shortName: 'Recruitment',
-    tagline: 'Recruitment. The way it was meant to be.',
-    specialty: 'Property Industry Recruitment',
-    color: '#E8222D',
-    tileLogo: MEDIA + 'f0925e681_TTE-White1.png',
-    whiteLogo: MEDIA + 'f0925e681_TTE-White1.png',
+    id: 'the-marketing-experts',
+    name: 'The Marketing Experts',
+    shortName: 'Marketing',
+    tagline: 'Your brand, done properly.',
+    specialty: 'Brand & Marketing',
+    color: '#E8A33D',
+    // no logo files yet: the row sets the name in type instead
+    tileLogo: null,
+    whiteLogo: null,
     darkLogo: false,
-    cardPhoto: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=640&q=80',
-    md: { name: 'James', photo: MEDIA + '65ab2362f_James.png' },
-    url: '/brand/the-recruitment-experts',
+    cardPhoto: '/media/eass-63.jpg',
+    url: '/partnership/marketing',
     description:
-      'Independent recruiters backed by infrastructure, resources, and a community that actually gets what you do.',
+      'For the marketer tired of making someone else\u2019s brand look good while their own sits in a drawer.',
   },
 ];
 

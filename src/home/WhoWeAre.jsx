@@ -1,20 +1,21 @@
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
-// Who We Are — big justified block text, part-shadowed, that fills in word
-// by word (quickly) as you scroll through. AMES-Foundation style.
+// About. One sentence set large across the page, its first line stepped in
+// beside a small "About" label, lighting up word by word as you scroll.
+// Under a single hairline: three short lines on the left, the plain version
+// and a way through to the full story on the right.
 
-const PARAGRAPHS = [
-  `The Experts Group brings together people working across estate agency, lettings, mortgages, auctions, recruitment and marketing.`,
-  `Different businesses, different specialisms and plenty of different personalities, all connected by a belief that people do their best work when they're given the freedom to focus on what they're really good at.`,
-  `We bring together people who are brilliant at what they do, and give them the backing to build careers, grow businesses and see just how far their expertise can take them with the right people and support around them.`,
-];
+const STATEMENT =
+  'The Experts Group backs brilliant people in property, finance and marketing to build a business of their own.';
 
-const TOTAL_WORDS = PARAGRAPHS.reduce((n, p) => n + p.split(' ').length, 0);
+const WORDS = STATEMENT.split(' ');
 
 function FillWord({ word, index, progress }) {
-  const start = 0.08 + (index / TOTAL_WORDS) * 0.6;
-  const opacity = useTransform(progress, [start, start + 0.04], [0.13, 1]);
+  const start = 0.08 + (index / WORDS.length) * 0.5;
+  const opacity = useTransform(progress, [start, start + 0.06], [0.18, 1]);
   return (
     <motion.span style={{ opacity }}>
       {word}{' '}
@@ -25,50 +26,61 @@ function FillWord({ word, index, progress }) {
 export default function WhoWeAre() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-
-  // rises up to meet you while the section approaches…
-  const { scrollYProgress: approach } = useScroll({
-    target: ref,
-    offset: ['start end', 'start start'],
-  });
-  const riseY = useTransform(approach, [0, 1], ['24vh', '0vh']);
-  // …holds while it fills, then pans down with the scroll at the end to
-  // close the gap into the next section
-  const blockY = useTransform(scrollYProgress, [0.5, 1], ['0vh', '4vh']);
-  // the invitation appears once the words have finished filling
-  const ctaOpacity = useTransform(scrollYProgress, [0.7, 0.8], [0, 1]);
-  const ctaY = useTransform(scrollYProgress, [0.7, 0.8], [24, 0]);
-
-  let wordIndex = 0;
+  const restOpacity = useTransform(scrollYProgress, [0.5, 0.68], [0, 1]);
+  const restY = useTransform(scrollYProgress, [0.5, 0.68], [18, 0]);
+  const rule = useTransform(scrollYProgress, [0.42, 0.66], [0, 1]);
 
   return (
-    <section ref={ref} className="relative h-[185vh]">
-      <div className="sticky top-0 h-screen flex items-start pt-[9vh] md:pt-[11vh] px-6 md:px-16 overflow-hidden">
-        <motion.div style={{ y: riseY }} className="w-full">
-        <motion.div style={{ y: blockY }} className="max-w-[1250px] mx-auto space-y-6 md:space-y-8">
-          {PARAGRAPHS.map((para, pi) => (
-            <p
-              key={pi}
-              className="font-black-display font-extrabold uppercase tracking-tight
-                text-[1.15rem] md:text-[2.1rem] leading-[1.24]"
-              style={{ textAlign: 'justify' }}
-            >
-              {para.split(' ').map((w) => {
-                const idx = wordIndex++;
-                return <FillWord key={idx} word={w} index={idx} progress={scrollYProgress} />;
-              })}
+    <section ref={ref} className="relative h-[175vh]" style={{ color: '#D8D8D8' }}>
+      <div className="sticky top-0 h-screen flex items-center px-6 md:px-10">
+        <div className="relative w-full">
+          {/* the label, level with the first line */}
+          <p className="md:absolute md:left-0 md:top-[1.1vw] mb-6 md:mb-0 text-[0.8rem] tracking-[0.04em] uppercase">
+            About
+          </p>
+
+          <div className="md:pl-[9.5vw] md:pr-[2vw]">
+            <p className="type-tight text-[2.2rem] md:text-[4.75vw] md:indent-[8vw]">
+              {WORDS.map((w, i) => (
+                <FillWord key={i} word={w} index={i} progress={scrollYProgress} />
+              ))}
             </p>
-          ))}
-          <motion.div style={{ opacity: ctaOpacity, y: ctaY }} className="pt-4">
-            <a
-              href="/about"
-              className="inline-flex items-center gap-1.5 text-sm md:text-base font-semibold border-b-2 border-foreground pb-1 hover:text-[#9565FF] hover:border-[#9565FF] transition-colors"
+
+            {/* the one hairline on the page */}
+            <motion.div
+              style={{ scaleX: rule }}
+              className="mt-[6vh] md:mt-[7vh] h-px bg-white/15 origin-left md:mr-[12vw]"
+            />
+
+            <motion.div
+              style={{ opacity: restOpacity, y: restY }}
+              className="mt-[5vh] md:mt-[7vh] flex flex-col md:flex-row md:justify-between gap-10"
             >
-              Read more about us
-            </a>
-          </motion.div>
-        </motion.div>
-        </motion.div>
+              <p className="text-[0.8rem] tracking-[0.04em] uppercase leading-[1.35]">
+                Your name above the door.
+                <br />
+                Your diary, your clients.
+                <br />
+                Our backing behind you.
+              </p>
+
+              <div className="md:w-[23rem] md:mr-[12vw]">
+                <p className="text-[1.02rem] leading-[1.38]">
+                  People do their best work when they are free to focus on what
+                  they are really good at. We carry the brand, the technology
+                  and the back-office, so they can.
+                </p>
+                <Link
+                  to="/about"
+                  className="group mt-9 flex items-center justify-between w-[11.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-opacity hover:opacity-70"
+                >
+                  <span>More about us</span>
+                  <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -49,7 +49,7 @@ export const VACANCIES = [
       "Self-motivated and ready to take ownership of your own business",
       "Coachable and committed to following a structured growth plan"
     ],
-    "about": "The Property Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions, mortgages and recruitment. We help experienced agents start and grow their own business and personal brand with the structure, tools and support typically only available inside a large corporate. You are not starting from scratch. You are building on everything you already know, with a proven model and a network designed to help you succeed."
+    "about": "The Property Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions and mortgages. We help experienced agents start and grow their own business and personal brand with the structure, tools and support typically only available inside a large corporate. You are not starting from scratch. You are building on everything you already know, with a proven model and a network designed to help you succeed."
   },
   {
     "id": "fine-and-country",
@@ -144,7 +144,7 @@ export const VACANCIES = [
       "Existing network of landlords and investors is an advantage",
       "Self-motivated and ready to build a business with structured support behind you"
     ],
-    "about": "The Letting Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions, mortgages and recruitment. We help experienced lettings professionals start and grow their own business with the compliance support, systems and training typically only available inside a larger agency. With regulation in the lettings sector increasing and compliance requirements tightening, the model ensures you can grow a sustainable, compliant business without taking on the risk alone."
+    "about": "The Letting Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions and mortgages. We help experienced lettings professionals start and grow their own business with the compliance support, systems and training typically only available inside a larger agency. With regulation in the lettings sector increasing and compliance requirements tightening, the model ensures you can grow a sustainable, compliant business without taking on the risk alone."
   },
   {
     "id": "the-mortgage-experts",
@@ -191,7 +191,7 @@ export const VACANCIES = [
       "Self-motivated and able to manage your own pipeline and client relationships",
       "Coachable and committed to building a structured, sustainable business"
     ],
-    "about": "The Mortgage Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions, mortgages and recruitment. We help experienced mortgage advisors build profitable, scalable businesses with the structure, tools and support typically available only inside a larger network. You retain full control of your clients and your income while benefiting from the backing of an established platform."
+    "about": "The Mortgage Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions and mortgages. We help experienced mortgage advisors build profitable, scalable businesses with the structure, tools and support typically available only inside a larger network. You retain full control of your clients and your income while benefiting from the backing of an established platform."
   },
   {
     "id": "the-commercial-property-experts",
@@ -238,7 +238,7 @@ export const VACANCIES = [
       "Strong local market knowledge and an established professional network",
       "Self-motivated and ready to build a business with the right platform behind you"
     ],
-    "about": "The Commercial Property Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions, mortgages and recruitment. We help commercial professionals build higher-value, scalable businesses with the platform, credibility and support required to operate at a higher level. You operate independently, but with the backing required to compete at the level your experience deserves."
+    "about": "The Commercial Property Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions and mortgages. We help commercial professionals build higher-value, scalable businesses with the platform, credibility and support required to operate at a higher level. You operate independently, but with the backing required to compete at the level your experience deserves."
   },
   {
     "id": "the-auction-company",
@@ -285,50 +285,7 @@ export const VACANCIES = [
       "Confident in advising sellers on pricing, guide prices and auction process",
       "Self-motivated and ready to build a business with a differentiated proposition"
     ],
-    "about": "The Auction Company is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions, mortgages and recruitment. We help property professionals build faster, more scalable businesses through the auction model, with the platform and support required to deliver results. The traditional property sales model can be slow and uncertain. Auctions offer clients faster transactions, committed buyers and greater certainty of sale."
-  },
-  {
-    "id": "the-recruitment-experts",
-    "brand": "The Recruitment Experts",
-    "role": "Recruiter (Partner)",
-    "salary": "OTE £75,000 to £100,000+",
-    "accent": "#E8222D",
-    "intro": "Are you an experienced recruiter who knows you could earn more, but does not want to lose the structure, network and support that enables you to place candidates consistently? The Recruitment Experts is built for recruiters who are ready to build their own desk and business with the brand, tools and infrastructure already in place. As a Partner Recruiter, you benefit from the backing of The Experts Group network across property, finance and professional services while retaining the freedom and earnings potential of running your own business.",
-    "earnings": [
-      "Place three candidates per month and earn approximately £100,000 per year. You receive 70% of the fees you generate.",
-      "Based on an average placement fee of £4,000",
-      "Uncapped earnings directly tied to the placements you make",
-      "Long-term residual income available through revenue share as your network grows"
-    ],
-    "provides": [
-      {
-        "title": "Training and Support",
-        "text": "Structured onboarding, a proven Success Blueprint and ongoing coaching to help you build and scale your recruitment business."
-      },
-      {
-        "title": "Marketing Materials",
-        "text": "A fully branded business-in-a-box package with digital assets, social content and branded materials to support your candidate and client attraction."
-      },
-      {
-        "title": "Tools and Technology",
-        "text": "Access to market-leading recruitment platforms and CRM systems to support your candidate management and business development activity."
-      },
-      {
-        "title": "Network and Brand",
-        "text": "Operate under an established brand with access to the wider Experts Group network of over 250 partners across property and financial services."
-      },
-      {
-        "title": "Personal Branding",
-        "text": "Build your profile as the go-to recruiter in your sector or area, with marketing support to establish your local and professional reputation."
-      }
-    ],
-    "lookingFor": [
-      "Experienced recruiter with a track record of successful candidate placements",
-      "Self-motivated and comfortable managing your own business development and pipeline",
-      "Coachable and willing to follow a structured, proven growth framework",
-      "Experience in property, financial services or professional services recruitment is an advantage but not essential"
-    ],
-    "about": "The Recruitment Experts is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions, mortgages and recruitment. We help experienced recruiters start and grow their own business and personal brand with the structure, tools and support to succeed. You work independently, but with the backing of an established brand, a proven model and a network designed to enhance your opportunity."
+    "about": "The Auction Company is part of The Experts Group, a network of over 250 partners operating across residential and commercial property, lettings, auctions and mortgages. We help property professionals build faster, more scalable businesses through the auction model, with the platform and support required to deliver results. The traditional property sales model can be slow and uncertain. Auctions offer clients faster transactions, committed buyers and greater certainty of sale."
   }
 ];
 

@@ -1,0 +1,56 @@
+/* Partnership page — the Midday-style rhythm on black.
+   One textured light box carries the photograph; everything else is
+   type, thin rules and air. */
+
+/* the box the hero photograph sits in: a film photograph of light on a
+   wall - bright on the left, deep shadow on the right, soft shapes and heavy
+   grain (generated, public/media/partnership-box.webp). It only breathes:
+   a very slow swell of the picture and a faint pulse in the grain. */
+.texture-box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #cfcdc8;
+}
+.texture-box > .tb-film,
+.texture-box > .tb-grain { position: absolute; pointer-events: none; z-index: 0; }
+
+.tb-film {
+  inset: -2%;
+  background: url('/media/partnership-box.webp') center / cover no-repeat;
+  animation: tb-breathe 14s ease-in-out infinite alternate;
+}
+@keyframes tb-breathe {
+  from { transform: scale(1);     filter: brightness(1); }
+  to   { transform: scale(1.025); filter: brightness(1.05); }
+}
+
+/* a second veil of grain over the photograph, still in place, that only
+   rises and falls in strength - the film never quite sits still */
+.tb-grain {
+  inset: 0;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 300px 300px;
+  animation: tb-pulse 5s ease-in-out infinite alternate;
+}
+@keyframes tb-pulse {
+  from { opacity: 0.12; }
+  to   { opacity: 0.32; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-film, .tb-grain { animation: none; }
+}
+
+/* the hairline boxes in "what changes" */
+.p-box {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.p-box:hover { border-color: rgba(255, 255, 255, 0.4); background-color: rgba(255, 255, 255, 0.02); }
+
+/* the summary box: the same light surface as the hero box, smaller */
+.p-box-light {
+  background: linear-gradient(135deg, #ecebe7 0%, #d9d7d2 100%);
+  color: #0b0b0b;
+}

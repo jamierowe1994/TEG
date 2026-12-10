@@ -19,7 +19,7 @@ function backToTop() {
 export default function SiteFooter({ dark = false }) {
   const t = dark
     ? {
-        page: 'bg-[#111111]',
+        page: 'bg-[#000000]',
         card: 'bg-white/[0.06] text-white',
         top: 'border-white/15 text-white/45 hover:text-white hover:border-white/50',
         label: 'text-white/40',

@@ -8,6 +8,11 @@ module.exports = {
   			sans: ['var(--font-sans)'],
   			serif: ['var(--font-serif)'],
   		},
+  		// "white" text is the hero's pale off-white everywhere (backgrounds and
+  		// borders stay true white)
+  		textColor: {
+  			white: '#D8D8D8',
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

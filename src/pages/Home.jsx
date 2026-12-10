@@ -1,45 +1,37 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useEffect } from 'react';
 import ExperienceNav from '../experience/ExperienceNav';
 import Hero from '../home/Hero';
 import WhoWeAre from '../home/WhoWeAre';
 import BrandsPeople from '../home/BrandsPeople';
-import Seriously from '../home/Seriously';
+import ThreeThings from '../home/ThreeThings';
 import BrandCarousel from '../home/BrandCarousel';
 import FinalCta from '../home/FinalCta';
-import SiteFooter from '../home/SiteFooter';
+import HomeFooter from '../home/HomeFooter';
 import useLenis from '../lib/useLenis';
 
-// Homepage structure (James's brief):
-// Hero → Who We Are (fill text) → Our Brands (horizontal ride) →
-// Built Around People (film + collage) → The Opportunity → closing fork.
+// The homepage, in black. One idea per screen, a lot of air between them,
+// and every picture melting into the dark instead of ending on an edge:
+// film → who we are → the people behind the brands → three things we take
+// seriously → find the brand that fits → the last word.
 
 export default function Home() {
   useLenis();
-
-  // the whole page flicks dark while the brands section is in view — the
-  // sections above and below go black with it, so there's never a hard line
-  const brandsRef = useRef(null);
-  const { scrollYProgress: brandsProgress } = useScroll({
-    target: brandsRef,
-    offset: ['start end', 'end start'],
-  });
-  // once the dark span starts it holds — the carousel rolls over the top
-  // of the video wall, so there's no colour flip to see on the way out
-  const pageBg = useTransform(brandsProgress, [0.03, 0.11], ['#F1F1F1', '#111111']);
-
+  // black behind the page and a dark scrollbar, only while the homepage is up
+  useEffect(() => {
+    document.documentElement.classList.add('site-black');
+    return () => document.documentElement.classList.remove('site-black');
+  }, []);
   return (
-    <motion.div style={{ backgroundColor: pageBg }} className="text-foreground min-h-screen overflow-x-clip">
-      <ExperienceNav dark />
+    <div className="bg-black text-white min-h-screen overflow-x-clip">
+      <div className="grain" aria-hidden />
+      <ExperienceNav />
       <Hero />
       <WhoWeAre />
-      <div ref={brandsRef}>
-        <BrandsPeople />
-        <Seriously />
-      </div>
+      <BrandsPeople />
+      <ThreeThings />
       <BrandCarousel />
       <FinalCta />
-      <SiteFooter dark />
-    </motion.div>
+      <HomeFooter />
+    </div>
   );
 }

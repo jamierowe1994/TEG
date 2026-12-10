@@ -1,13 +1,13 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { EASE } from '../experience/motion';
 
-// Our Brands: Shaun mid-applause on the left, outline-only brand boxes on
-// the right that blush their brand's pastel on hover. Clicking opens the
-// brand story — the brand AND the person behind it, because round here the
-// person IS the brand. TPE (Jim) is built out; the rest follow as James
-// labels the folders.
+// Our brands: Sean mid-applause on the left, crisp and in colour, with the
+// heading stepping across him and outline-only brand boxes on the right that
+// blush their brand's pastel on hover. Clicking opens the brand story: the
+// brand AND the person behind it, because round here the person IS the brand. TPE (Jim) and TLE (Sue) are built out; the rest
+// follow as James labels the folders.
 
 const PHOTO = '/media/eass-18.jpg';
 
@@ -21,7 +21,7 @@ const BRANDS = [
     md: 'Jim',
     mdPhoto: '/media/tpe-jim.jpg',
     story:
-      "This is Jim. Twenty-plus years in estate agency, and still the first to pick up the phone. He built The Property Experts so brilliant agents could run their own patch with a proper business behind them — and he's usually the one showing them how.",
+      "This is Jim. Twenty-plus years in estate agency, and still the first to pick up the phone. He built The Property Experts so brilliant agents could run their own patch with a proper business behind them - and he's usually the one showing them how.",
     photos: ['/media/tpe-1.jpg', '/media/tpe-2.jpg', '/media/tpe-3.jpg', '/media/tpe-4.jpg', '/media/tpe-5.jpg', '/media/tpe-6.jpg', '/media/tpe-7.jpg', '/media/tpe-8.jpg', '/media/tpe-9.jpg'],
   },
   {
@@ -30,7 +30,23 @@ const BRANDS = [
     line: 'Meet the high-end agents',
     pastel: '#E8E4E2',
     accent: '#8B7355',
-    photos: ['/media/bbs-239.jpg', '/media/bbs-95.jpg'],
+    md: 'Lee',
+    mdPhoto: '/media/fc-lee.jpg',
+    // draft wording, for James to confirm
+    story:
+      "This is Lee. He leads Fine & Country across the Midlands, the end of the market that makes most agents nervous. His agents sell the homes people spend a lifetime working towards, and Lee makes sure each one is treated that way.",
+    // the award shot first, then the Fine & Country bootcamp
+    photos: [
+      '/media/bbs-239.jpg',
+      '/media/fc-bc-47.jpg',
+      '/media/fc-bc-51.jpg',
+      '/media/fc-bc-37.jpg',
+      '/media/fc-bc-46.jpg',
+      '/media/fc-bc-72.jpg',
+      '/media/fc-bc-25.jpg',
+      '/media/fc-bc-12.jpg',
+      '/media/fc-bc-63.jpg',
+    ],
   },
   {
     key: 'tle',
@@ -41,7 +57,7 @@ const BRANDS = [
     md: 'Sue',
     mdPhoto: '/media/tle-sue.jpg',
     story:
-      "This is Sue. Lettings is a people business pretending to be a property business — and nobody knows that better. Sue leads The Lettings Experts: local agents who treat every landlord's property like their own book of business.",
+      "This is Sue. Lettings is a people business pretending to be a property business, and nobody knows that better. Sue leads The Lettings Experts: local agents who treat every landlord's property like their own book of business.",
     photos: [
       '/media/tle-1.jpg',
       '/media/tle-2.jpg',
@@ -71,12 +87,13 @@ const BRANDS = [
     photos: ['/media/bbs-242.jpg'],
   },
   {
-    key: 'tre',
-    brand: 'The Recruitment Experts',
-    line: 'Meet the recruiters',
-    pastel: '#FBD9DC',
-    accent: '#E8222D',
-    photos: ['/media/tre-1.jpg', '/media/tre-2.jpg', '/media/tre-3.jpg', '/media/tre-4.jpg', '/media/tre-pill.jpg', '/media/bbs-89.jpg'],
+    key: 'tmke',
+    brand: 'The Marketing Experts',
+    line: 'Meet the marketers',
+    pastel: '#FBEBD3',
+    accent: '#E8A33D',
+    // placeholder pictures from group events until the marketing team's own arrive
+    photos: ['/media/eass-63.jpg', '/media/eass-21.jpg', '/media/eass-9.jpg'],
   },
 ];
 
@@ -86,88 +103,66 @@ function BrandModal({ brand, onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={onClose}
-      className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+      transition={{ duration: 0.4 }}
+      data-lenis-prevent
+      className="fixed inset-0 z-[90] bg-black text-white overflow-y-auto"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 44, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 30, scale: 0.97 }}
-        transition={{ type: 'spring', stiffness: 240, damping: 26 }}
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#F7F6F4] text-[#131313] p-6 md:p-12"
+      <button
+        onClick={onClose}
+        aria-label="Close"
+        className="fixed top-6 right-6 md:top-9 md:right-10 z-10 w-11 h-11 rounded-full bg-white/[0.08] hover:bg-white/[0.16] transition-colors flex items-center justify-center"
       >
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 transition-colors flex items-center justify-center"
-        >
-          <X size={17} />
-        </button>
+        <X size={18} strokeWidth={1.5} />
+      </button>
 
-        <p className="type-label" style={{ color: brand.accent }}>
-          {brand.line}
-        </p>
-        <h3 className="mt-2 font-black-display font-extrabold uppercase tracking-tight text-3xl md:text-4xl">
-          {brand.brand}
-        </h3>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 20 }}
+        transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
+        className="max-w-6xl mx-auto px-6 md:px-10 py-[14vh]"
+      >
+        <p className="text-white/50 font-light">{brand.line}</p>
+        <h3 className="mt-3 type-quiet type-quiet-thin text-[2.4rem] md:text-[4.2rem]">{brand.brand}</h3>
 
         {brand.md ? (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-[1.15fr,300px] gap-8 md:gap-10 items-start">
-            {/* the agency in pictures — a proper square grid */}
-            <div>
-              <div className="grid grid-cols-3 gap-2.5">
-                {Array.from({ length: 9 }, (_, i) => brand.photos[i % brand.photos.length]).map((m, i) =>
-                  typeof m === 'object' ? (
-                    <video key={i} src={m.video} controls playsInline className="w-full aspect-square object-cover rounded-lg bg-black" />
-                  ) : (
-                    <img key={i} src={m} alt="" loading="lazy" className="w-full aspect-square object-cover rounded-lg" />
-                  )
-                )}
-              </div>
-            </div>
-
-            {/* the person — arrow scribbles out and points straight at them */}
-            <div className="relative">
-              <div className="flex items-end gap-1.5 mb-3">
-                <p className="font-brittany text-4xl md:text-5xl" style={{ color: brand.accent }}>
-                  Meet {brand.md}
-                </p>
-                <motion.img
-                  src="/scribbles/arrow.svg"
-                  alt=""
-                  initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
-                  animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
-                  transition={{ duration: 0.6, ease: 'easeInOut', delay: 0.5 }}
-                  className="w-14 h-14 rotate-[55deg] translate-y-4"
-                />
-              </div>
-              <motion.img
-                src={brand.mdPhoto}
-                alt={brand.md}
-                initial={{ opacity: 0, y: 24, rotate: 0 }}
-                animate={{ opacity: 1, y: 0, rotate: 2 }}
-                transition={{ duration: 0.7, ease: EASE, delay: 0.25 }}
-                className="w-full aspect-[3/4] object-cover rounded-xl shadow-[0_18px_44px_rgba(0,0,0,0.18)]"
-              />
-              <p className="mt-5 text-sm font-light leading-relaxed text-black/70">
-                {brand.story}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-8">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
-              {brand.photos.map((m, i) =>
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-[1.15fr,320px] gap-12 md:gap-16 items-start">
+            <div className="grid grid-cols-3 gap-1.5">
+              {Array.from({ length: 9 }, (_, i) => brand.photos[i % brand.photos.length]).map((m, i) =>
                 typeof m === 'object' ? (
-                  <video key={i} src={m.video} controls playsInline className="w-full aspect-square object-cover rounded-lg bg-black" />
+                  <video key={i} src={m.video} controls playsInline className="w-full aspect-square object-cover bg-black grayscale" />
                 ) : (
-                  <img key={i} src={m} alt="" loading="lazy" className="w-full aspect-square object-cover rounded-lg" />
+                  <img key={i} src={m} alt="" loading="lazy" className="w-full aspect-square object-cover grayscale" />
                 )
               )}
             </div>
-            <p className="mt-6 text-sm font-light text-black/50">
-              The full story — and the person behind it — lands here soon.
+
+            <div>
+              <p className="font-brittany text-4xl md:text-5xl text-[#B78AF7] mb-5">Meet {brand.md}</p>
+              <motion.img
+                src={brand.mdPhoto}
+                alt={brand.md}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+                className="w-full aspect-[3/4] object-cover grayscale"
+              />
+              <p className="mt-6 font-light leading-relaxed text-white/65">{brand.story}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-14">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
+              {brand.photos.map((m, i) =>
+                typeof m === 'object' ? (
+                  <video key={i} src={m.video} controls playsInline className="w-full aspect-square object-cover bg-black grayscale" />
+                ) : (
+                  <img key={i} src={m} alt="" loading="lazy" className="w-full aspect-square object-cover grayscale" />
+                )
+              )}
+            </div>
+            <p className="mt-8 font-light text-white/45">
+              The full story, and the person behind it, lands here soon.
             </p>
           </div>
         )}
@@ -181,20 +176,28 @@ export default function BrandsPeople() {
   const [open, setOpen] = useState(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
 
-  const fg = useTransform(scrollYProgress, [0.04, 0.13], ['#131313', '#ffffff']);
   // heavier, layered parallax — heading, subtext and boxes each at their own speed
   const headingY = useTransform(scrollYProgress, [0, 1], [64, -64]);
   const subY = useTransform(scrollYProgress, [0, 1], [96, -96]);
   const boxesY = useTransform(scrollYProgress, [0, 1], [140, -140]);
 
   const active = open !== null ? BRANDS[open] : null;
+  useEffect(() => {
+    if (open === null) return undefined;
+    window.__lenis?.stop();
+    const onKey = (e) => e.key === 'Escape' && setOpen(null);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.__lenis?.start();
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
   return (
     <motion.section
       ref={ref}
       id="brands"
-      style={{ color: fg }}
-      className="relative pt-20 md:pt-24 pb-36 md:pb-48 overflow-hidden"
+      className="relative bg-black text-white pt-[12vh] pb-[12vh] overflow-hidden"
     >
       <div className="relative flex flex-col md:flex-row items-center gap-10 md:gap-14 px-6 md:px-10 lg:px-14 max-w-[1700px] mx-auto">
         <div className="relative w-full md:w-[36vw] shrink-0">
@@ -206,17 +209,16 @@ export default function BrandsPeople() {
         <div className="relative z-10 flex-1 min-w-0">
           <motion.h2
             style={{ y: headingY }}
-            className="font-black-display font-extrabold uppercase tracking-tight
-              text-4xl md:text-[3.4rem] lg:text-[4.2rem] leading-[1.0]
-              md:-ml-[13vw] relative z-10 drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
+            className="type-quiet !font-bold text-[2.4rem] md:text-[3.6rem] lg:text-[4.4rem] leading-[1.04]
+              md:-ml-[13vw] relative z-10 drop-shadow-[0_4px_28px_rgba(0,0,0,0.75)]"
           >
             Meet the people
             <br />
-            behind the brands<span className="text-[#9565FF]">.</span>
+            behind the brands.
           </motion.h2>
           <motion.p style={{ y: subY }} className="mt-6 opacity-60 font-light text-sm md:text-base max-w-md leading-relaxed">
-            Seven specialist businesses, every one of them run by people who
-            chose to do their best work on their own terms.
+            Every business in the group is run by someone who chose to do
+            their best work on their own terms.
           </motion.p>
 
           {/* outline boxes — brand pastel blush on hover */}
@@ -230,7 +232,7 @@ export default function BrandsPeople() {
                 viewport={{ once: true, margin: '-12%' }}
                 transition={{ duration: 0.6, ease: EASE, delay: (i % 3) * 0.07 + Math.floor(i / 3) * 0.14 }}
                 whileHover={{ backgroundColor: b.pastel, color: '#131313' }}
-                className="group rounded-xl border border-current/30 p-4 md:p-5 text-left cursor-pointer transition-colors"
+                className="group border border-current/30 p-4 md:p-5 text-left cursor-pointer transition-colors"
               >
                 <div className="flex items-start justify-between gap-2.5">
                   <div>

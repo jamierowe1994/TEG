@@ -16,7 +16,8 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-title: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
     --font-serif: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
     --font-black: 'Archivo', 'Inter', sans-serif;
     --font-hand: 'Caveat', cursive;
@@ -32,7 +33,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 7%;
     --primary: 269 63% 31%;            /* #4D1D81 */
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 84.7%;
     --electric: 259 100% 70%;          /* #9565FF */
     --secondary: 258 100% 92%;         /* #E3D7FF lavender */
     --secondary-foreground: 269 63% 20%;
@@ -201,4 +202,156 @@ html { overflow-x: clip; }
 .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .twinkle { animation: none; }
+}
+
+/* ── The black system ───────────────────────────────────────
+   Pure black, white words, imagery that melts into the dark.
+   No boxes, no rules: space and light do the separating. */
+
+/* headings: light, sentence case, no tracking */
+.type-quiet {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.06;
+  text-transform: none;
+}
+.type-quiet-thin { font-weight: 200; }
+
+/* a picture or film that fades to black on every edge */
+.melt {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 9%, #000 24%, #000 76%, rgba(0,0,0,0.35) 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 9%, #000 24%, #000 76%, rgba(0,0,0,0.35) 91%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 9%, #000 24%, #000 76%, rgba(0,0,0,0.35) 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 9%, #000 24%, #000 76%, rgba(0,0,0,0.35) 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* the same, tighter: for smaller pictures */
+.melt-soft {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* a small picture set into a line of type: a soft oval, no edge at all */
+.melt-oval {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 48%, rgba(0,0,0,0.5) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 48%, rgba(0,0,0,0.5) 72%, transparent 100%);
+}
+/* left and right only: for rows that run off the page */
+.melt-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
+@layer components {
+/* the one button: a plain white rectangle */
+.btn-plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 1.05rem 1.9rem;
+  border-radius: 0;
+  transition: opacity 0.25s ease;
+}
+.btn-plain:hover { opacity: 0.82; }
+
+/* the quiet second action: words, a soft underline on hover */
+.link-quiet {
+  color: rgba(216, 216, 216, 0.62);
+  font-weight: 300;
+  transition: color 0.25s ease;
+}
+.link-quiet:hover { color: #D8D8D8; }
+}
+
+/* a breath of film grain over the black */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* the footer's wordmark, set bold like the nav's and dissolving into the black */
+.footer-ghost {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.75;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 62%, rgba(255,255,255,0) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* while the black homepage is up: black behind the page and a dark scrollbar */
+html.site-black, html.site-black body { background: #000; }
+html.site-black ::-webkit-scrollbar-track { background: #000; }
+html.site-black ::-webkit-scrollbar-thumb { background: #2a2a2a; }
+html.site-black ::selection { background: #fff; color: #000; }
+
+/* the "three things" film: fades out towards the words, and top and bottom */
+.film-melt {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .film-melt {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 3%, rgba(0,0,0,0.14) 20%, rgba(0,0,0,0.65) 46%, #000 72%),
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 3%, rgba(0,0,0,0.14) 20%, rgba(0,0,0,0.65) 46%, #000 72%),
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* the homepage's quiet display line: Geist, set tight, in light grey */
+.type-tight {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: #D8D8D8;
+}
+
+/* one face for the whole site: Geist. Titles here, everything else (body,
+   nav, buttons, labels) through --font-sans. Each title keeps its own size,
+   weight, colour and case. */
+h1, h2, h3 {
+  font-family: var(--font-title) !important;
+  letter-spacing: -0.035em !important;
+}
+h1.type-tight { letter-spacing: -0.045em !important; }
+
+/* Geist (SIL Open Font License, public/fonts/geist): the site's face. */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }

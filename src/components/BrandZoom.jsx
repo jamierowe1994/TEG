@@ -10,7 +10,7 @@ import { EASE } from '../experience/motion';
 // becomes the light one, and the brands float up through it for you to
 // pick from.
 
-const INK = '#111111';
+const INK = '#000000';
 const PURPLE = '#9565FF';
 const PAD = 'px-6 md:px-16 lg:px-24 xl:px-32';
 
@@ -21,7 +21,7 @@ function Pill({ children, tone }) {
   return (
     <span
       className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap"
-      style={{ backgroundColor: tone === 'purple' ? PURPLE : 'rgba(255,255,255,0.08)', color: '#fff' }}
+      style={{ backgroundColor: tone === 'purple' ? PURPLE : 'rgba(255,255,255,0.08)', color: '#D8D8D8' }}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
       {children}
@@ -140,7 +140,7 @@ function Phone({ scale, width, sheetY }) {
             <span className="rounded-lg border border-white/60 px-4 py-1.5 text-[22px] font-medium">Follow</span>
           </div>
           <p className="mt-4 text-[24px] leading-[1.35] text-white/90">
-            Success Day 2026. Nine brands, one room, and everyone running their own business.
+            Success Day 2026. Seven brands, one room, and everyone running their own business.
           </p>
           <p className="mt-3 text-[20px] text-white/70">
             <span className="mr-2">&#9835;</span>The Experts Group · Original audio
@@ -247,7 +247,7 @@ function ZoomIntro() {
             to find your brand.
           </h2>
           <p className="mt-4 text-white/55 text-sm md:text-base">
-            Nine brands. One group behind every one of them.
+            Seven brands. One group behind every one of them.
           </p>
         </motion.div>
 
@@ -279,7 +279,7 @@ function ZoomIntro() {
               the door.
             </motion.p>
             <motion.p style={{ fontSize: subSize, marginTop: gap }} className="leading-[1.5] text-[#131313]/55">
-              Nine brands, one group behind every one of them. Pick the one that fits the work you already do.
+              Seven brands, one group behind every one of them. Pick the one that fits the work you already do.
             </motion.p>
           </motion.div>
         </motion.div>

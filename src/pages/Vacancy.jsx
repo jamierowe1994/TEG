@@ -3,7 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import ExperienceNav from '../experience/ExperienceNav';
-import SiteFooter from '../home/SiteFooter';
+import HomeFooter from '../home/HomeFooter';
 import useLenis from '../lib/useLenis';
 import { EASE } from '../experience/motion';
 import { findVacancy, WHO_THRIVES } from '../lib/vacancies';
@@ -41,7 +41,7 @@ export default function Vacancy() {
 
   return (
     <div className="min-h-screen overflow-x-clip" style={{ backgroundColor: CANVAS, color: INK }}>
-      <ExperienceNav />
+      <ExperienceNav dark={false} />
 
       <header className={`${PAD} pt-[16vh] md:pt-[20vh] pb-12 md:pb-16`}>
         <Link to="/vacancies" className="inline-flex items-center gap-2 text-xs font-medium text-[#131313]/55 hover:text-[#131313] transition-colors">
@@ -152,7 +152,7 @@ export default function Vacancy() {
         </motion.section>
       </main>
 
-      <SiteFooter />
+      <HomeFooter />
     </div>
   );
 }
