@@ -4,13 +4,12 @@ import { ArrowRight } from 'lucide-react';
 import { EASE } from '../experience/motion';
 
 // The opening of Our Story: the whole story as one sentence, with the
-// pictures set into the line beside the words they belong to. The quiet
+// pictures set into the line, in colour, beside the words they belong to. The quiet
 // words sit back, the three facts come forward.
 
 const WORDS = '#D8D8D8';
 const QUIET = 'rgba(216,216,216,0.42)';
 const PAD = 'px-6 md:px-10';
-const BW = 'grayscale contrast-[1.06]';
 
 function Action({ href, children }) {
   return (
@@ -29,7 +28,7 @@ function Action({ href, children }) {
 // pointer.
 function Pill({ src, film, pos = '50% 30%', delay }) {
   const reduced = useReducedMotion();
-  const fill = `absolute inset-0 w-full h-full object-cover ${BW}`;
+  const fill = 'absolute inset-0 w-full h-full object-cover';
   return (
     <motion.span
       aria-hidden="true"

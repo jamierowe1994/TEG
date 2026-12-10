@@ -8,7 +8,9 @@ import { EASE } from '../experience/motion';
 // words' meaning centred under that. The lit word is the film that is
 // playing; when a film ends the next word takes over. Health also carries
 // four people, as plain names: choose one and the film gives way to them
-// and their story.
+// and their story. Happiness carries the top performers trip the same way:
+// its film is a cut of the whole trip, and each part of it can be chosen
+// by name.
 
 const THINGS = [
   {
@@ -36,8 +38,12 @@ const THINGS = [
   {
     key: 'happiness',
     label: 'Happiness',
-    video: '/media/film-summit.mp4',
-    poster: '/media/poster-summit.jpg',
+    // cut from the Top Performers Trip 2026 film: a wide one, and a 4:5
+    // taken from its middle for phones
+    video: '/media/happiness-reel-tall.mp4',
+    poster: '/media/happiness-reel-tall.jpg',
+    wide: '/media/happiness-reel.mp4',
+    widePoster: '/media/happiness-reel.jpg',
     pos: 'center',
     blurb: 'The unscientific measure that matters most. If the work is not making life better, what is it for?',
   },
@@ -78,6 +84,20 @@ const PEOPLE = [
   },
 ];
 
+// The trip, part by part. Each is a clip that fills the panel, with a line
+// about it underneath.
+const TRIP = 'Top Performers Trip, Dubai 2026';
+const MOMENTS = [
+  { key: 'water', name: 'On the water', story: 'A day on a yacht off the coast, and straight into the sea.' },
+  { key: 'zipline', name: 'The zip line', story: 'Head first across the marina as the light went.' },
+  { key: 'jetskis', name: 'Jet skis', story: 'Day two started on the water again, a little faster.' },
+  { key: 'beach', name: 'The beach club', story: 'Then an afternoon doing very little, together.' },
+  { key: 'dunes', name: 'The dunes', story: 'Day three in the desert: up the dunes on foot, then over them by buggy.' },
+  { key: 'camels', name: 'Camels and fire', story: 'Camels, dinner in the desert and a fire show after dark.' },
+  { key: 'waterpark', name: 'The water park', story: 'Slides, tubes and nobody acting their age.' },
+  { key: 'dinner', name: 'Dinner at the fountains', story: 'A long table by the fountains, under the Burj Khalifa.' },
+].map((m) => ({ ...m, cover: true, title: m.name, role: TRIP, video: `/media/happiness/${m.key}.mp4` }));
+
 // the shared behaviour: which word is lit, which person is open, and the
 // films only playing while on screen, moving to the next word when one ends
 function useThings() {
@@ -116,7 +136,7 @@ function useThings() {
     choose(THINGS[(i + 1) % THINGS.length].key);
   };
   const active = THINGS.find((t) => t.key === activeKey);
-  const who = person ? PEOPLE.find((p) => p.key === person) : null;
+  const who = person ? [...PEOPLE, ...MOMENTS].find((p) => p.key === person) : null;
   return { stageRef, videoRefs, activeKey, active, who, person, setPerson, choose, next };
 }
 
@@ -144,6 +164,29 @@ function Film({ t, s, className = '' }) {
 // People were shot upright, so they are shown whole, centred in the panel,
 // over a soft, dark, blurred copy of the same picture that fills the rest
 function PersonMedia({ who, className = '' }) {
+  // a part of the trip was shot wide: it simply fills the panel, treated
+  // like the films
+  if (who.cover) {
+    return (
+      <motion.div
+        key={who.key}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.9 }}
+        className={`absolute inset-0 overflow-hidden bg-black ${className}`}
+      >
+        <video
+          src={who.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 brightness-[0.85]"
+        />
+      </motion.div>
+    );
+  }
   const media = (fill) => {
     const cls = fill
       ? 'absolute inset-0 w-full h-full object-cover grayscale blur-2xl brightness-[0.45] scale-110'
@@ -190,7 +233,7 @@ function Story({ s, center = false, big = true }) {
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.5, ease: EASE }}
         >
-          <p className="font-brittany text-4xl md:text-5xl text-[#B78AF7] leading-none">Meet {who.name}</p>
+          <p className="font-brittany text-4xl md:text-5xl text-[#B78AF7] leading-none">{who.title || `Meet ${who.name}`}</p>
           <p className="mt-3 text-white/45 font-light text-sm">{who.role}</p>
           <p className="mt-5 text-white/75 font-light leading-relaxed">{who.story}</p>
           <button
@@ -218,6 +261,16 @@ function Story({ s, center = false, big = true }) {
               {PEOPLE.map((p) => (
                 <button key={p.key} type="button" onClick={() => s.setPerson(p.key)} className="link-quiet cursor-pointer">
                   {p.name}
+                </button>
+              ))}
+            </p>
+          )}
+          {active.key === 'happiness' && (
+            <p className={`mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 font-light ${center ? 'justify-center' : ''}`}>
+              <span className="text-white/35">The top performers trip</span>
+              {MOMENTS.map((m) => (
+                <button key={m.key} type="button" onClick={() => s.setPerson(m.key)} className="link-quiet cursor-pointer">
+                  {m.name}
                 </button>
               ))}
             </p>
