@@ -50,6 +50,8 @@ export default function SocialGif({ platform, tone = 'white', size = 20, classNa
         height={size}
         draggable={false}
         className="block w-full h-full object-contain select-none"
+        // the white artwork, brought down to the same off-white as the words
+        style={tone === 'white' ? { opacity: 0.847 } : undefined}
       />
     </a>
   );

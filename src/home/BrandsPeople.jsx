@@ -5,8 +5,8 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { EASE } from '../experience/motion';
 
 // Our brands: Sean mid-applause on the left, crisp and in colour, with the
-// heading stepping across him and outline-only brand boxes on the right that
-// blush their brand's pastel on hover. Clicking opens the brand story: the
+// heading stepping across him and outline-only brand boxes on the right whose
+// outline turns purple on hover. Clicking opens the brand story: the
 // brand AND the person behind it, because round here the person IS the brand. TPE (Jim) and TLE (Sue) are built out; the rest
 // follow as James labels the folders.
 
@@ -51,14 +51,14 @@ const BRANDS = [
   },
   {
     key: 'tle',
-    brand: 'The Lettings Experts',
+    brand: 'The Letting Experts',
     line: 'Meet the letting agents',
     pastel: '#FBD9DB',
     accent: '#ED1C24',
     md: 'Sue',
     mdPhoto: '/media/tle-sue.jpg',
     story:
-      "This is Sue. Lettings is a people business pretending to be a property business, and nobody knows that better. Sue leads The Lettings Experts: local agents who treat every landlord's property like their own book of business.",
+      "This is Sue. Lettings is a people business pretending to be a property business, and nobody knows that better. Sue leads The Letting Experts: local agents who treat every landlord's property like their own book of business.",
     photos: [
       '/media/tle-1.jpg',
       '/media/tle-2.jpg',
@@ -86,6 +86,15 @@ const BRANDS = [
     pastel: '#EEF6D6',
     accent: '#7A9A1F',
     photos: ['/media/bbs-242.jpg'],
+  },
+  {
+    key: 'tcpe',
+    brand: 'The Commercial Property Experts',
+    line: 'Meet the commercial agents',
+    pastel: '#DDE3E8',
+    accent: '#3A4A5A',
+    // Steve Ball leads it; his story follows once it is written
+    photos: ['/media/md-steve.jpg'],
   },
   {
     key: 'tmke',
@@ -252,14 +261,14 @@ export default function BrandsPeople() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-12%' }}
                 transition={{ duration: 0.6, ease: EASE, delay: (i % 3) * 0.07 + Math.floor(i / 3) * 0.14 }}
-                className="group border border-current/30 hover:border-[#9565FF] p-4 md:p-5 text-left cursor-pointer transition-colors duration-300"
+                className="group border border-[#D8D8D8] hover:border-[#9565FF] p-4 md:p-5 text-left cursor-pointer transition-[border-color] duration-500 ease-out"
               >
                 <div className="flex items-start justify-between gap-2.5">
                   <div>
                     <p className="font-semibold text-[0.88rem] leading-snug">{b.brand}</p>
                     <p className="mt-1 opacity-55 text-[0.75rem] font-light leading-relaxed">{b.line}</p>
                   </div>
-                  <ArrowUpRight size={15} className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:text-[#9565FF] transition-all mt-0.5" />
+                  <ArrowUpRight size={15} className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:text-[#9565FF] transition-[color,opacity] duration-500 ease-out mt-0.5" />
                 </div>
               </motion.button>
             ))}

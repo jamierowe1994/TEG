@@ -7,7 +7,7 @@ import HomeFooter from '../home/HomeFooter';
 import useLenis from '../lib/useLenis';
 import { EASE } from '../experience/motion';
 
-// The Letting Experts — the join page, told the way the homepage is told:
+// The Letting Experts - the join page, told the way the homepage is told:
 // dark rooms, film, big type, one idea at a time. Copy is TLE's own from
 // join.thelettingexperts.co.uk.
 
@@ -28,7 +28,7 @@ const WHO = [
   },
   {
     who: 'Letting agency owners',
-    text: 'Working hard to cover every bill and salary, and finding little profit left once the obligations are met — with no time left for the core of your business.',
+    text: 'Working hard to cover every bill and salary, and finding little profit left once the obligations are met - with no time left for the core of your business.',
   },
   {
     who: 'Self-employed letting agents',
@@ -40,18 +40,18 @@ const WHO = [
   },
   {
     who: 'Career changers',
-    text: 'Eager to break free from the 9-to-5, the office politics and the daily commute — ready to use a background in sales, marketing and service to raise standards in this industry.',
+    text: 'Eager to break free from the 9-to-5, the office politics and the daily commute - ready to use a background in sales, marketing and service to raise standards in this industry.',
   },
 ];
 
 const GIVE = [
   { t: 'Training, coaching and accountability', d: "A step-by-step Success Blueprint with proven systems, processes and strategies to build your lettings business." },
   { t: 'Industry-leading tools and technology', d: 'A CRM built specifically for self-employed agents, lead generation tools, and pre-tenancy and management platforms that cut the admin.' },
-  { t: 'Property management and legislation', d: 'The latest training, keeping you up to speed with legislation and your portfolio compliant — including accredited qualifications.' },
+  { t: 'Property management and legislation', d: 'The latest training, keeping you up to speed with legislation and your portfolio compliant - including accredited qualifications.' },
   { t: 'Lettings and compliance support team', d: 'Full support with pre-tenancy compliance, the move-in process and rent collection, so you can focus on income-producing work.' },
   { t: 'Your own Agent Success Coach', d: 'There to help you succeed, on everything from admin and tech to pipeline management and compliance.' },
   { t: 'No postcode restrictions', d: 'List any property, in any location, in any price range. No geographical restrictions placed upon you.' },
-  { t: 'Support to build your personal brand', d: "This business is your name as much as ours — and we help you build it, on camera and off." },
+  { t: 'Support to build your personal brand', d: "This business is your name as much as ours - and we help you build it, on camera and off." },
   { t: 'Printed and digital marketing', d: 'A dedicated marketing team creating assets you can personalise and use to generate business.' },
   { t: 'Support to build your portfolio', d: 'The Letting Experts Blueprint gives you everything you need to build a profitable management portfolio.' },
 ];
@@ -61,19 +61,19 @@ const STEPS = [
   ['Our info pack', 'Download the info pack for the detail on joining as a self-employed letting agent.'],
   ['The video vault', 'A series of very short films on what achieving success as a Letting Expert actually takes.'],
   ['The discovery call', 'A call with our team to find out about you, answer your questions, and see if the model fits.'],
-  ['Meet Susan Liles', 'Meet the Managing Director for the finer details — and talk to other Letting Experts and the support team.'],
+  ['Meet Susan Liles', 'Meet the Managing Director for the finer details - and talk to other Letting Experts and the support team.'],
   ['Licence agreement', "If everyone's happy, we issue your licence agreement and the instructions for the set-up fee."],
   ['Onboarding', 'Our Agent Support Team start the onboarding and compliance process.'],
   ['Induction training', 'An intensive five-day online programme, giving you everything you need to launch.'],
   ['CELA certification', 'You begin your Level 3 Certificate for Estate and Lettings Agents.'],
-  ['Launch your business', 'Tools, tech and support in place — now go and win listings.'],
+  ['Launch your business', 'Tools, tech and support in place - now go and win listings.'],
 ];
 
 const GIVES_YOU = [
   ['Time', 'Set your own schedule around your life. Work when you want, and stop missing the things that matter.'],
-  ['Money', 'Unlimited earning potential: the family home, the car, the bucket-list holidays — all within reach.'],
+  ['Money', 'Unlimited earning potential: the family home, the car, the bucket-list holidays - all within reach.'],
   ['Freedom', 'Work from wherever you need or want to, instead of wherever the office happens to be.'],
-  ['Satisfaction', 'Build something you are proud of — one that earns well and gives back to your community.'],
+  ['Satisfaction', 'Build something you are proud of - one that earns well and gives back to your community.'],
 ];
 
 const VOICES = [
@@ -93,7 +93,7 @@ const VOICES = [
   },
   {
     head: 'A commitment to excellence',
-    quote: "The Letting Experts' customer-first mindset aligns perfectly with my values and high standards — exactly what I need to grow and make a meaningful impact in the industry.",
+    quote: "The Letting Experts' customer-first mindset aligns perfectly with my values and high standards - exactly what I need to grow and make a meaningful impact in the industry.",
     who: 'James Crumpton',
     where: 'Bristol',
     photo: '/media/tle-james.png',
@@ -109,16 +109,16 @@ const VOICES = [
 
 const FAQS = [
   ['Is there a salary?', 'No. This is a business opportunity, not a job opportunity. You will be starting your own business.'],
-  ['How do I generate leads?', "We have designed a Success Blueprint — a step-by-step guide with proven systems, processes and strategies. You'll also have a dedicated Success Coach who holds you accountable."],
-  ['Am I limited to an area?', 'There is no restriction on areas — you can let a property in any location. You must know the area and be close enough to conduct appointments and offer a local service.'],
+  ['How do I generate leads?', "We have designed a Success Blueprint - a step-by-step guide with proven systems, processes and strategies. You'll also have a dedicated Success Coach who holds you accountable."],
+  ['Am I limited to an area?', 'There is no restriction on areas - you can let a property in any location. You must know the area and be close enough to conduct appointments and offer a local service.'],
   ['Do I need letting agency experience?', 'A minimum of two years is required. Lettings legislation knowledge, great marketing and excellent service are the skills that matter here.'],
-  ['Is there any training?', 'Yes — a five-day induction, ongoing training online, and in-person events. Full training is provided in every aspect.'],
+  ['Is there any training?', 'Yes - a five-day induction, ongoing training online, and in-person events. Full training is provided in every aspect.'],
 ];
 
 const VALUES = [
   ['We love what we do', 'We bring passion and enthusiasm to each day, have a positive can-do attitude, have fun and wear a smile.'],
   ['We take responsibility', 'We take ownership of our business and what happens in it. We are in control of our own destiny.'],
-  ['We care about relationships', 'We care about our clients, colleagues and community — and about our family, friends and wellbeing.'],
+  ['We care about relationships', 'We care about our clients, colleagues and community - and about our family, friends and wellbeing.'],
   ['We commit to personal progress', 'We are constantly improving, expanding our knowledge and learning new skills.'],
   ['We get s*t done', 'Clear goals, action every day, and a focus on outstanding results for our clients.'],
 ];
@@ -203,7 +203,7 @@ function Hero() {
           transition={{ duration: 0.9, ease: EASE, delay: 0.55 }}
           className="mt-7 text-white/65 font-light text-sm md:text-base max-w-md leading-relaxed"
         >
-          Build your own successful letting agency with The Letting Experts —
+          Build your own successful letting agency with The Letting Experts -
           a model made for lettings alone, not an estate agency hybrid.
         </motion.p>
 
@@ -325,11 +325,11 @@ function FounderQuote() {
       >
         <p className="font-script text-[#E3D7FF] text-3xl md:text-5xl leading-[1.25]">
           "Everyone deserves to live their best life. Working hard, but still
-          having time for family and friends — and being able to provide an
+          having time for family and friends - and being able to provide an
           amazing future for them."
         </p>
         <footer className="mt-8 text-white/50 text-[0.68rem] tracking-[0.22em] uppercase">
-          Sean Newman — Founder, The Experts Group
+          Sean Newman - Founder, The Experts Group
         </footer>
       </motion.blockquote>
     </section>
@@ -509,7 +509,7 @@ function Susan() {
             Meet Susan
           </p>
           <p className="mt-5 text-white/70 font-light text-sm md:text-base leading-relaxed">
-            Twenty-five years in the industry — leading national corporate
+            Twenty-five years in the industry - leading national corporate
             branches, pioneering self-employed models, advising proptech and
             insurance firms. Susan has seen the lettings landscape change, and
             helped shape it.
@@ -517,7 +517,7 @@ function Susan() {
           <p className="mt-4 text-white/70 font-light text-sm md:text-base leading-relaxed">
             She founded The Letting Experts as a future-focused model built
             exclusively for self-employed letting agents. Not an estate agency
-            hybrid — a dedicated platform for people who want to run their own
+            hybrid - a dedicated platform for people who want to run their own
             business, earn more, and take control of their careers.
           </p>
           <blockquote className="mt-7 border-l-2 pl-5" style={{ borderColor: RED }}>

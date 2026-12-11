@@ -20,9 +20,9 @@ export const EXPERIENCE_BRANDS = [
     darkLogo: false,
     cardPhoto: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=640&q=80',
     md: { name: 'Jim', photo: MEDIA + '48fd56ab4_Jim.png' },
-    url: '/brand/the-property-experts',
+    url: '/partnership#brands',
     description:
-      'A national network of self-employed estate agents — each one a dedicated local expert. Your sale matters to them personally, not just professionally.',
+      'A national network of self-employed estate agents - each one a dedicated local expert. Your sale matters to them personally, not just professionally.',
   },
   {
     id: 'fine-and-country',
@@ -36,13 +36,13 @@ export const EXPERIENCE_BRANDS = [
     darkLogo: false,
     cardPhoto: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=640&q=80',
     md: { name: 'Lee', photo: MEDIA + '59b32dd4e_Lee.png' },
-    url: '/brand/fine-and-country',
+    url: '/partnership#brands',
     description:
-      "The world's leading independent luxury property network — operating in over 50 countries, with specialists dedicated to high-value homes.",
+      "The world's leading independent luxury property network - operating in over 50 countries, with specialists dedicated to high-value homes.",
   },
   {
     id: 'the-lettings-experts',
-    name: 'The Lettings Experts',
+    name: 'The Letting Experts',
     shortName: 'Lettings',
     tagline: 'Seamless lettings, happy tenants.',
     specialty: 'Lettings & Property Management',
@@ -52,9 +52,9 @@ export const EXPERIENCE_BRANDS = [
     darkLogo: false,
     cardPhoto: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=640&q=80',
     md: { name: 'Susan', photo: MEDIA + 'd1855fffc_Susan.png' },
-    url: '/brand/the-lettings-experts',
+    url: '/partnership/lettings',
     description:
-      'Dedicated local lettings experts who manage your property as if it were their own business — because it is.',
+      'Dedicated local lettings experts who manage your property as if it were their own business - because it is.',
   },
   {
     id: 'the-mortgage-experts',
@@ -68,9 +68,9 @@ export const EXPERIENCE_BRANDS = [
     darkLogo: false,
     cardPhoto: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=640&q=80',
     md: { name: 'Gareth', photo: MEDIA + '27a0b4929_Gareth.png' },
-    url: '/brand/the-mortgage-experts',
+    url: '/partnership#brands',
     description:
-      'Independent advisers with access to the whole market — the right advice at the right time, without the complexity.',
+      'Independent advisers with access to the whole market - the right advice at the right time, without the complexity.',
   },
   {
     id: 'the-auction-experts',
@@ -84,9 +84,9 @@ export const EXPERIENCE_BRANDS = [
     darkLogo: true,
     cardPhoto: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=640&q=80',
     md: { name: 'Ray', photo: MEDIA + '40cf88e8b_Ray.png' },
-    url: '/brand/the-auction-experts',
+    url: '/partnership#brands',
     description:
-      'Speed, certainty and transparency — expert guidance for buyers and sellers who want a better way to transact.',
+      'Speed, certainty and transparency - expert guidance for buyers and sellers who want a better way to transact.',
   },
   {
     id: 'the-commercial-property-experts',
@@ -100,9 +100,9 @@ export const EXPERIENCE_BRANDS = [
     darkLogo: false,
     cardPhoto: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=640&q=80',
     md: { name: 'Steve', photo: MEDIA + 'cc15c3b62_Steve.png' },
-    url: '/brand/the-commercial-property-experts',
+    url: '/partnership#brands',
     description:
-      'Market knowledge and negotiation skill that goes beyond residential — for offices, retail, industrial and investment.',
+      'Market knowledge and negotiation skill that goes beyond residential - for offices, retail, industrial and investment.',
   },
   {
     id: 'the-marketing-experts',
@@ -116,7 +116,7 @@ export const EXPERIENCE_BRANDS = [
     whiteLogo: null,
     darkLogo: false,
     cardPhoto: '/media/eass-63.jpg',
-    url: '/partnership/marketing',
+    url: '/partnership#brands',
     description:
       'For the marketer tired of making someone else\u2019s brand look good while their own sits in a drawer.',
   },

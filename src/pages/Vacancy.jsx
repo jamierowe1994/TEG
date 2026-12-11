@@ -163,7 +163,7 @@ export default function Vacancy() {
                 <Fact label="How you work">Self-employed {kind.toLowerCase()}</Fact>
               </div>
               <div className="mt-10 md:mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
-                <a href={apply} className="btn-plain">
+                <a href={apply} className="btn-plain to-purple">
                   Apply for this role <ArrowUpRight size={16} strokeWidth={1.5} />
                 </a>
                 <Link to="/lets-talk" className="link-quiet inline-flex items-center gap-2">
@@ -230,7 +230,7 @@ export default function Vacancy() {
         <motion.section {...rise()} className="border-t border-white/[0.14] py-16 md:py-24 text-center">
           <h2 className="type-tight text-[clamp(2.6rem,12vw,3.8rem)] md:text-[clamp(4rem,7vw,8rem)]">Ready to build it?</h2>
           <div className="mt-9 md:mt-11 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
-            <a href={apply} className="btn-plain">
+            <a href={apply} className="btn-plain to-purple">
               Apply for this role <ArrowUpRight size={16} strokeWidth={1.5} />
             </a>
             <Link to="/vacancies" className="link-quiet inline-flex items-center gap-2">
