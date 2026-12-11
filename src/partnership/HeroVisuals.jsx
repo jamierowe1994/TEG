@@ -101,7 +101,7 @@ function WeekCard({ play }) {
         width: `calc(${100 / 5}% - 12px)`,
         right: 'auto',
         backgroundColor: kind === 'admin' ? 'rgba(0,0,0,0.06)' : kind === 'work' ? '#111' : '#ffffff',
-        color: kind === 'work' ? '#fff' : 'rgba(0,0,0,0.7)',
+        color: kind === 'work' ? '#D8D8D8' : 'rgba(0,0,0,0.7)',
         border: kind === 'life' ? '1px solid rgba(0,0,0,0.18)' : 'none',
         backgroundImage: kind === 'admin'
           ? 'repeating-linear-gradient(135deg, rgba(0,0,0,0.035) 0 6px, transparent 6px 12px)'

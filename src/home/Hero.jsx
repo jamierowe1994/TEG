@@ -12,12 +12,33 @@ import { EASE } from '../experience/motion';
 // The film does not scroll. It is pinned to the window, so the words leave
 // and the next section arrives over a picture that stays where it is and
 // fades to black as you go.
+//
+// The opening is sized to the window, not to fixed numbers: the headline
+// grows with the screen (width and height both), and the film always starts
+// the same measured distance under the two actions, so a tall monitor does
+// not open a hole between the words and the picture.
 
 const FILM = '/media/hero/room.mp4';
 const POSTER = '/media/hero/room.jpg';
 
 // the light grey the words are set in
 const WORDS = '#D8D8D8';
+
+// where the words end, measured, so the film can start just beneath them
+function useFoot(ref) {
+  const [foot, setFoot] = useState(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const read = () => setFoot(Math.round(el.offsetTop + el.offsetHeight));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    window.addEventListener('resize', read);
+    return () => { ro.disconnect(); window.removeEventListener('resize', read); };
+  }, [ref]);
+  return foot;
+}
 
 function useViewportHeight() {
   const [vh, setVh] = useState(() => window.innerHeight);
@@ -32,6 +53,8 @@ function useViewportHeight() {
 export default function Hero() {
   const reduced = useReducedMotion();
   const videoRef = useRef(null);
+  const copyRef = useRef(null);
+  const foot = useFoot(copyRef);
   const vh = useViewportHeight();
 
   // the pinned film is gone just before the next section's words reach it
@@ -60,7 +83,8 @@ export default function Hero() {
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 2, ease: 'easeOut', delay: 0.15 }}
-          className="absolute left-6 right-6 md:left-10 md:right-10 top-[max(46svh,23rem)] md:top-[max(49vh,27.5rem)] bottom-[8rem] md:bottom-[7.75rem] overflow-hidden"
+          style={foot ? { top: `calc(${foot}px + var(--hero-gap))` } : undefined}
+          className="absolute left-6 right-6 md:left-10 md:right-10 top-[max(46svh,23rem)] md:top-[max(49vh,27.5rem)] bottom-[8rem] md:bottom-[7.75rem] overflow-hidden [--hero-gap:clamp(3.5rem,7.5svh,5rem)] md:[--hero-gap:clamp(4.5rem,10svh,8rem)]"
         >
           <video
             ref={videoRef}
@@ -75,7 +99,7 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      <HeroCopy animated={!reduced} leave={footOpacity} />
+      <HeroCopy animated={!reduced} leave={footOpacity} copyRef={copyRef} />
     </section>
   );
 }
@@ -96,7 +120,7 @@ function Action({ to, href, children }) {
   );
 }
 
-function HeroCopy({ animated = false, leave }) {
+function HeroCopy({ animated = false, leave, copyRef }) {
   const rise = (delay) =>
     animated
       ? {
@@ -109,10 +133,10 @@ function HeroCopy({ animated = false, leave }) {
   return (
     <div className="absolute inset-0 z-20 pointer-events-none" style={{ color: WORDS }}>
       {/* top left: the line, and two quiet actions */}
-      <div className="absolute left-6 md:left-10 top-[7.5rem] md:top-[9.5rem] right-6">
+      <div ref={copyRef} className="absolute left-6 md:left-10 top-[7.5rem] md:top-[9.5rem] right-6">
         <motion.h1
           {...rise(start)}
-          className="type-tight text-[2.7rem] md:text-[4.9vw] xl:text-[4.9rem]"
+          className="type-tight text-[2.7rem] md:text-[clamp(3.2rem,min(4.9vw,8svh),7rem)]"
         >
           Let&rsquo;s do something
           <br />
