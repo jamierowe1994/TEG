@@ -8,6 +8,7 @@ import Lettings from './pages/Lettings';
 import Lab from './pages/Lab';
 import Vacancies from './pages/Vacancies';
 import Vacancy from './pages/Vacancy';
+import LetsTalk from './pages/LetsTalk';
 import './index.css';
 
 // Standalone local build. Brand pages / partnership / vacancies get their
@@ -21,6 +22,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/partnership/lettings" element={<Lettings />} />
         <Route path="/vacancies" element={<Vacancies />} />
         <Route path="/vacancies/:id" element={<Vacancy />} />
+        <Route path="/lets-talk" element={<LetsTalk />} />
+        <Route path="/contact" element={<LetsTalk />} />
         <Route path="/lab" element={<Lab />} />
         <Route path="*" element={<Home />} />
       </Routes>

@@ -57,12 +57,12 @@ export default function ExperienceNav({ dark = true }) {
           </div>
 
           <div className="justify-self-end flex items-center">
-            <a
-              href="mailto:hello@theexpertsgroup.co.uk"
+            <Link
+              to="/lets-talk"
               className={`btn-plain hidden md:inline-flex ${dark ? '' : '!bg-[#131313] !text-white'}`}
             >
               Let&rsquo;s talk
-            </a>
+            </Link>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
@@ -108,9 +108,9 @@ export default function ExperienceNav({ dark = true }) {
               ))}
             </div>
             <div className="px-6 pb-12">
-              <a href="mailto:hello@theexpertsgroup.co.uk" className="btn-plain">
+              <Link to="/lets-talk" onClick={() => setOpen(false)} className="btn-plain">
                 Let&rsquo;s talk
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}
