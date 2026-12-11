@@ -133,7 +133,7 @@ function Box({ tile, index, onOpen, className = '' }) {
         <ArrowUpRight
           size={16}
           strokeWidth={1.4}
-          className="text-white/30 transition-all duration-300 group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          className="text-white/30 transition-all duration-300 group-hover:text-[#9565FF] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           aria-hidden="true"
         />
       </span>
@@ -283,7 +283,7 @@ function Panel({ tile, onClose }) {
         )}
 
         <div className="mt-10 flex flex-wrap items-center gap-6">
-          <a href="mailto:hello@theexpertsgroup.co.uk?subject=Partnership" className="btn-plain">
+          <a href="mailto:hello@theexpertsgroup.co.uk?subject=Partnership" className="btn-plain is-purple">
             Start a conversation
           </a>
           <button type="button" onClick={onClose} className="link-quiet inline-flex items-center gap-2 text-sm">

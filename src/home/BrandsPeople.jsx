@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { EASE } from '../experience/motion';
@@ -97,20 +98,39 @@ const BRANDS = [
   },
 ];
 
+// One photo or film in the popout's grid
+function Tile({ m }) {
+  const cls = 'w-full aspect-square md:aspect-auto md:h-full md:min-h-0 object-cover grayscale';
+  return typeof m === 'object' ? (
+    <video src={m.video} controls playsInline className={`${cls} bg-black`} />
+  ) : (
+    <img src={m} alt="" loading="lazy" className={cls} />
+  );
+}
+
+// The brand popout. From tablet up it is exactly one screen: the name at
+// the top, the photographs as a square on the left, the person and their
+// story on the right, all sized to the height of the window so nothing
+// runs off the bottom. On a phone it is one column that scrolls inside the
+// popout. It is drawn straight onto the page body so nothing around it can
+// clip or offset it.
 function BrandModal({ brand, onClose }) {
-  return (
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
       data-lenis-prevent
-      className="fixed inset-0 z-[90] bg-black text-white overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label={brand.brand}
+      className="fixed inset-0 z-[90] bg-black text-white overflow-y-auto overscroll-contain md:overflow-hidden"
     >
       <button
         onClick={onClose}
         aria-label="Close"
-        className="fixed top-6 right-6 md:top-9 md:right-10 z-10 w-11 h-11 rounded-full bg-white/[0.08] hover:bg-white/[0.16] transition-colors flex items-center justify-center"
+        className="fixed top-5 right-5 md:top-7 md:right-8 z-10 w-11 h-11 rounded-full bg-white/[0.08] hover:bg-[#9565FF] hover:text-black transition-colors flex items-center justify-center"
       >
         <X size={18} strokeWidth={1.5} />
       </button>
@@ -120,54 +140,50 @@ function BrandModal({ brand, onClose }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 20 }}
         transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-        className="max-w-6xl mx-auto px-6 md:px-10 py-[14vh]"
+        className="mx-auto max-w-[1500px] px-6 md:px-10 pt-[5.5rem] pb-12 md:h-[100svh] md:pt-[clamp(1.75rem,6svh,4.5rem)] md:pb-[clamp(1.5rem,5svh,3.5rem)] md:flex md:flex-col"
       >
-        <p className="text-white/50 font-light">{brand.line}</p>
-        <h3 className="mt-3 type-quiet type-quiet-thin text-[2.4rem] md:text-[4.2rem]">{brand.brand}</h3>
+        <div className="shrink-0 md:pr-16">
+          <p className="text-white/50 font-light">{brand.line}</p>
+          <h3 className="mt-2 type-quiet type-quiet-thin text-[2.2rem] md:text-[clamp(2.2rem,min(4.4vw,7svh),4.2rem)] leading-[1.04]">{brand.brand}</h3>
+        </div>
 
         {brand.md ? (
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-[1.15fr,320px] gap-12 md:gap-16 items-start">
-            <div className="grid grid-cols-3 gap-1.5">
-              {Array.from({ length: 9 }, (_, i) => brand.photos[i % brand.photos.length]).map((m, i) =>
-                typeof m === 'object' ? (
-                  <video key={i} src={m.video} controls playsInline className="w-full aspect-square object-cover bg-black grayscale" />
-                ) : (
-                  <img key={i} src={m} alt="" loading="lazy" className="w-full aspect-square object-cover grayscale" />
-                )
-              )}
-            </div>
-
-            <div>
-              <p className="font-brittany text-4xl md:text-5xl text-[#B78AF7] mb-5">Meet {brand.md}</p>
+          <div className="mt-8 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:flex-1 md:min-h-0 md:flex md:gap-[clamp(2rem,4vw,4rem)]">
+            {/* the person: first on a phone, on the right from tablet up */}
+            <div className="md:order-2 md:flex-1 md:min-w-0 md:max-w-[30rem] md:flex md:flex-col">
+              <p className="shrink-0 font-brittany text-4xl md:text-[clamp(2rem,5.5svh,3rem)] leading-none text-[#B78AF7] mb-4 md:mb-[clamp(0.75rem,2svh,1.25rem)]">Meet {brand.md}</p>
               <motion.img
                 src={brand.mdPhoto}
                 alt={brand.md}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
-                className="w-full aspect-[3/4] object-cover grayscale"
+                className="w-full aspect-[3/4] md:aspect-auto md:flex-1 md:min-h-0 object-cover object-top grayscale"
               />
-              <p className="mt-6 font-light leading-relaxed text-white/65">{brand.story}</p>
+              <p className="shrink-0 mt-5 md:mt-[clamp(0.9rem,2.5svh,1.5rem)] font-light leading-[1.55] text-white/65 text-[1rem] md:text-[clamp(0.86rem,1.9svh,1rem)]">{brand.story}</p>
+            </div>
+
+            <div className="mt-10 md:mt-0 md:order-1 md:h-full md:aspect-square md:max-w-[56vw] md:shrink-0 grid grid-cols-3 md:grid-rows-3 gap-1.5">
+              {Array.from({ length: 9 }, (_, i) => brand.photos[i % brand.photos.length]).map((m, i) => (
+                <Tile key={i} m={m} />
+              ))}
             </div>
           </div>
         ) : (
-          <div className="mt-14">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
-              {brand.photos.map((m, i) =>
-                typeof m === 'object' ? (
-                  <video key={i} src={m.video} controls playsInline className="w-full aspect-square object-cover bg-black grayscale" />
-                ) : (
-                  <img key={i} src={m} alt="" loading="lazy" className="w-full aspect-square object-cover grayscale" />
-                )
-              )}
+          <div className="mt-8 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:flex-1 md:min-h-0 md:flex md:flex-col">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5 md:flex-1 md:min-h-0 md:[grid-auto-rows:minmax(0,1fr)]">
+              {brand.photos.map((m, i) => (
+                <Tile key={i} m={m} />
+              ))}
             </div>
-            <p className="mt-8 font-light text-white/45">
+            <p className="shrink-0 mt-6 font-light text-white/45">
               The full story, and the person behind it, lands here soon.
             </p>
           </div>
         )}
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }
 
@@ -185,9 +201,14 @@ export default function BrandsPeople() {
   useEffect(() => {
     if (open === null) return undefined;
     window.__lenis?.stop();
+    // the page behind stays put while the popout is up
+    const root = document.documentElement;
+    const was = root.style.overflow;
+    root.style.overflow = 'hidden';
     const onKey = (e) => e.key === 'Escape' && setOpen(null);
     window.addEventListener('keydown', onKey);
     return () => {
+      root.style.overflow = was;
       window.__lenis?.start();
       window.removeEventListener('keydown', onKey);
     };
@@ -221,7 +242,7 @@ export default function BrandsPeople() {
             their best work on their own terms.
           </motion.p>
 
-          {/* outline boxes — brand pastel blush on hover */}
+          {/* outline boxes: the outline turns purple on hover */}
           <motion.div style={{ y: boxesY }} className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {BRANDS.map((b, i) => (
               <motion.button
@@ -231,15 +252,14 @@ export default function BrandsPeople() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-12%' }}
                 transition={{ duration: 0.6, ease: EASE, delay: (i % 3) * 0.07 + Math.floor(i / 3) * 0.14 }}
-                whileHover={{ backgroundColor: b.pastel, color: '#131313' }}
-                className="group border border-current/30 p-4 md:p-5 text-left cursor-pointer transition-colors"
+                className="group border border-current/30 hover:border-[#9565FF] p-4 md:p-5 text-left cursor-pointer transition-colors duration-300"
               >
                 <div className="flex items-start justify-between gap-2.5">
                   <div>
                     <p className="font-semibold text-[0.88rem] leading-snug">{b.brand}</p>
                     <p className="mt-1 opacity-55 text-[0.75rem] font-light leading-relaxed">{b.line}</p>
                   </div>
-                  <ArrowUpRight size={15} className="shrink-0 opacity-40 group-hover:opacity-100 transition-opacity mt-0.5" />
+                  <ArrowUpRight size={15} className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:text-[#9565FF] transition-all mt-0.5" />
                 </div>
               </motion.button>
             ))}

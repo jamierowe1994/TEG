@@ -106,7 +106,7 @@ export default function Hero() {
 
 function Action({ to, href, children }) {
   const cls =
-    'group flex items-center justify-between gap-10 w-full sm:w-[15.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-opacity hover:opacity-70';
+    'group flex items-center justify-between gap-10 w-full sm:w-[15.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-colors duration-300 hover:text-[#9565FF]';
   const inner = (
     <>
       <span>{children}</span>

@@ -6,10 +6,12 @@ import React, { useEffect, useRef, useState } from 'react';
 // what restarts the GIF from frame one each time - a GIF that stays
 // mounted just keeps looping from wherever it got to.
 
+// The group's own pages. LinkedIn is not listed: the group has no page
+// there. (The linkedin-white/black artwork is still in /social should one
+// ever be added.)
 const PLATFORMS = {
-  facebook:  { label: 'Facebook',  href: '#' },
-  instagram: { label: 'Instagram', href: '#' },
-  linkedin:  { label: 'LinkedIn',  href: '#' },
+  facebook:  { label: 'The Experts Group on Facebook',  href: 'https://www.facebook.com/theexpertsgroupuk/' },
+  instagram: { label: 'The Experts Group on Instagram', href: 'https://www.instagram.com/theexpertsgroup/' },
 };
 
 export const SOCIAL_KEYS = Object.keys(PLATFORMS);
@@ -30,6 +32,8 @@ export default function SocialGif({ platform, tone = 'white', size = 20, classNa
   return (
     <a
       href={meta.href}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label={meta.label}
       onMouseEnter={start}
       onMouseLeave={stop}

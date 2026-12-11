@@ -123,7 +123,7 @@ function Card({ c, index }) {
           <div className="mt-4 flex items-center justify-center gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
             <a
               href={`mailto:hello@theexpertsgroup.co.uk?subject=${encodeURIComponent(c.brand)}`}
-              className="bg-white text-black px-5 py-2.5 text-xs hover:opacity-80 transition-opacity"
+              className="bg-[#9565FF] text-black px-5 py-2.5 text-xs hover:opacity-85 transition-opacity"
             >
               Contact us
             </a>

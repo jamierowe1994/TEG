@@ -5,7 +5,6 @@ import SocialGif, { SOCIAL_KEYS } from './SocialGif';
 
 // The footer: the name, where to go, how to reach us, and the wordmark
 // dissolving into the black underneath. No card, no rules.
-// Social hrefs are placeholders until marketing supplies the real URLs.
 // Used on every page, so the site ends the same way wherever you are.
 
 function backToTop() {
@@ -22,7 +21,7 @@ export default function HomeFooter() {
           {/* 40px: the assets are 120px, so this stays pixel-sharp up to 3x */}
           <div className="mt-8 flex items-center gap-5">
             {SOCIAL_KEYS.map((key) => (
-              <SocialGif key={key} platform={key} tone="white" size={36} />
+              <SocialGif key={key} platform={key} tone="purple" size={36} />
             ))}
           </div>
         </div>

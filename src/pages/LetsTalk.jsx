@@ -112,7 +112,7 @@ function Address() {
           type="button"
           onClick={copy}
           aria-label="Copy the email address"
-          className={`inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/[0.08] hover:bg-white/[0.16] transition-colors cursor-pointer ${LABEL}`}
+          className={`inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/[0.08] hover:bg-[#9565FF] hover:text-black transition-colors cursor-pointer ${LABEL}`}
         >
           {copied ? <Check size={14} strokeWidth={1.6} /> : <Copy size={14} strokeWidth={1.6} />}
           <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>

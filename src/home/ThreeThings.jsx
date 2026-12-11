@@ -291,7 +291,7 @@ function Words({ s, className = '' }) {
         s.activeKey === t.key ? 'text-white' : 'text-white/25 hover:text-white/55'
       }`}
     >
-      {t.label.toLowerCase()}.
+      {t.label.toLowerCase()}<span className="text-[#9565FF]">.</span>
     </button>
   ));
 }

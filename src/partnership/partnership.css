@@ -47,10 +47,14 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
-.p-box:hover { border-color: rgba(255, 255, 255, 0.4); background-color: rgba(255, 255, 255, 0.02); }
+.p-box:hover { border-color: #9565FF; background-color: rgba(149, 101, 255, 0.04); }
 
 /* the summary box: the same light surface as the hero box, smaller */
 .p-box-light {
   background: linear-gradient(135deg, #ecebe7 0%, #d9d7d2 100%);
   color: #0b0b0b;
+  outline: 1px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.3s ease;
 }
+.p-box-light:hover { outline-color: #9565FF; }

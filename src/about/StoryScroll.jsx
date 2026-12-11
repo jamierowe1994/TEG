@@ -83,11 +83,11 @@ function Shot({ src, alt = '', pos = 'center', className, travel, i }) {
   );
 }
 
-function Mark({ n, children }) {
+function Mark({ n, children, accent = false }) {
   return (
     <p className={`${LABEL} flex items-center gap-3`}>
       <span className="tabular-nums" style={{ color: DIM }}>{String(n).padStart(2, '0')}</span>
-      <span>{children}</span>
+      <span style={accent ? { color: '#9565FF' } : undefined}>{children}</span>
     </p>
   );
 }
@@ -144,7 +144,7 @@ function Chapter({ c, n, i, travel, stacked }) {
         )}
         <div className="md:grid md:grid-cols-12 md:gap-x-8 md:items-start">
           <div className="md:col-span-6">
-            <motion.div {...rise(0)}><Mark n={n}>{c.mark}</Mark></motion.div>
+            <motion.div {...rise(0)}><Mark n={n} accent={c.mark === 'Today'}>{c.mark}</Mark></motion.div>
             <motion.h3
               {...rise(0.08)}
               className={`mt-5 md:mt-7 type-tight [text-wrap:balance] !leading-[1.02] ${
@@ -194,7 +194,7 @@ function Podcast({ shown, stacked }) {
         {playing ? (
           <iframe
             className="absolute inset-0 w-full h-full"
-            src={`https://www.youtube.com/embed/${VIDEO}?autoplay=1`}
+            src={`https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1`}
             title="Sean Newman in conversation with his son Tyler"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -283,7 +283,7 @@ export default function StoryScroll() {
             {String(at + 1).padStart(2, '0')} <span style={{ color: DIM }}>/ {String(N).padStart(2, '0')}</span>
           </p>
           <div className="relative flex-1 h-px bg-white/15">
-            <motion.div style={{ scaleX: line }} className="absolute inset-0 origin-left bg-[#D8D8D8]" />
+            <motion.div style={{ scaleX: line }} className="absolute inset-0 origin-left bg-[#9565FF]" />
           </div>
           <p className={`${LABEL} hidden sm:flex items-center gap-2 whitespace-nowrap`} style={{ color: DIM }}>
             Keep scrolling <ArrowRight size={13} strokeWidth={1.5} />

@@ -15,7 +15,7 @@ function Action({ href, children }) {
   return (
     <a
       href={href}
-      className="group flex items-center justify-between gap-10 w-full sm:w-[15.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-opacity hover:opacity-70"
+      className="group flex items-center justify-between gap-10 w-full sm:w-[15.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-colors duration-300 hover:text-[#9565FF]"
     >
       <span>{children}</span>
       <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -59,7 +59,7 @@ const LINES = [
   [
     { t: 'It started with', quiet: true },
     { pill: { src: '/media/sean.jpg', pos: '60% 28%' } },
-    { t: 'one person' },
+    { t: 'one person', accent: true },
   ],
   [
     { t: 'in 1994.', quiet: true },
@@ -97,7 +97,7 @@ export default function StoryHero() {
                     ) : (
                       <motion.span
                         className="inline-block"
-                        style={run.quiet ? { color: QUIET } : undefined}
+                        style={run.accent ? { color: '#9565FF' } : run.quiet ? { color: QUIET } : undefined}
                         initial={reduced ? false : { opacity: 0, y: '0.35em' }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.9, ease: EASE, delay }}

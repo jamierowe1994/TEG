@@ -50,7 +50,7 @@ function questionsFor(v) {
 
 function Action({ to, href, children }) {
   const cls =
-    'group flex items-center justify-between gap-10 w-full sm:w-[15.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-opacity hover:opacity-70';
+    'group flex items-center justify-between gap-10 w-full sm:w-[15.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-colors duration-300 hover:text-[#9565FF]';
   const inner = (
     <>
       <span>{children}</span>
@@ -367,7 +367,7 @@ function Hero() {
             <div className="mt-8 md:mt-9 flex items-center justify-between gap-4">
               <a
                 href="#roles"
-                className="group inline-flex items-center gap-2.5 h-11 px-5 border border-white/25 text-[0.88rem] hover:border-white/60 transition-colors"
+                className="group inline-flex items-center gap-2.5 h-11 px-5 border border-white/25 text-[0.88rem] hover:border-[#9565FF] transition-colors"
               >
                 <ArrowDown size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-y-0.5" />
                 All roles
@@ -506,7 +506,7 @@ function RoleRow({ v, i }) {
             </div>
             <span
               className="grid place-items-center shrink-0 w-11 h-11 rounded-full border border-white/25
-                transition-all duration-500 group-hover:bg-[#D8D8D8] group-hover:text-black group-hover:border-transparent
+                transition-all duration-500 group-hover:bg-[#9565FF] group-hover:text-black group-hover:border-transparent
                 group-hover:rotate-45"
             >
               <ArrowUpRight size={18} strokeWidth={1.5} />

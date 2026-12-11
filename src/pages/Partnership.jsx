@@ -170,7 +170,7 @@ function Hero() {
         </motion.p>
 
         <motion.div {...enter(0.75)} className="mt-6 flex flex-col items-center">
-          <a href="mailto:hello@theexpertsgroup.co.uk?subject=Partnership" className="btn-plain !py-[0.8rem] !px-[1.5rem] !text-[0.9rem]">
+          <a href="mailto:hello@theexpertsgroup.co.uk?subject=Partnership" className="btn-plain is-purple !py-[0.8rem] !px-[1.5rem] !text-[0.9rem]">
             Start a conversation
           </a>
           <p className="mt-2.5 text-[0.75rem] font-light text-white/40">
@@ -233,7 +233,7 @@ function Carry() {
           {CARRY.map(({ Icon, name, sub }, i) => (
             <motion.div key={name} {...rise(0.04 * i)} className="flex flex-col items-center text-center">
               <span className="grid place-items-center w-14 h-14 bg-white/[0.07]">
-                <Icon size={20} strokeWidth={1.4} className="text-white/85" aria-hidden="true" />
+                <Icon size={20} strokeWidth={1.4} className="text-[#9565FF]" aria-hidden="true" />
               </span>
               <span className="mt-5 text-[0.98rem] font-light text-white">{name}</span>
               <span className="mt-1 text-[0.86rem] font-light text-white/45">{sub}</span>
@@ -326,7 +326,7 @@ function Closer() {
           pick up the phone when it goes wrong - is what we are for.
         </motion.p>
         <motion.div {...rise(0.16)} className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
-          <a href="mailto:hello@theexpertsgroup.co.uk?subject=Partnership" className="btn-plain">
+          <a href="mailto:hello@theexpertsgroup.co.uk?subject=Partnership" className="btn-plain is-purple">
             Start a conversation
           </a>
           <a

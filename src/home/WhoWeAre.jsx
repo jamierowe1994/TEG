@@ -72,7 +72,7 @@ export default function WhoWeAre() {
                 </p>
                 <Link
                   to="/about"
-                  className="group mt-9 flex items-center justify-between w-[11.5rem] pb-3 border-b border-current text-[0.78rem] tracking-[0.08em] uppercase transition-opacity hover:opacity-70"
+                  className="group mt-9 flex items-center justify-between w-[11.5rem] pb-3 border-b border-current text-[#9565FF] text-[0.78rem] tracking-[0.08em] uppercase transition-opacity hover:opacity-75"
                 >
                   <span>More about us</span>
                   <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />

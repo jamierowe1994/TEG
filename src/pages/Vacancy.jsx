@@ -112,10 +112,6 @@ export default function Vacancy() {
 
   const { id } = useParams();
   const v = findVacancy(id);
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
-  }, [id]);
   if (!v) return <Navigate to="/vacancies" replace />;
 
   const apply = `mailto:hello@theexpertsgroup.co.uk?subject=${encodeURIComponent(`${v.role} - ${v.brand}`)}`;
